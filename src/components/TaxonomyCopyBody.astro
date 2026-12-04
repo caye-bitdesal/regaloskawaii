@@ -1,0 +1,19 @@
+---
+import type { TaxonomyCopy } from '../lib/seo/taxonomyCopy';
+
+interface Props {
+  copy: TaxonomyCopy;
+  /** Nombre del personaje, marca o tienda, para el título de la sección. */
+  label: string;
+}
+
+const { copy, label } = Astro.props;
+const { Content } = copy;
+---
+
+<section class="taxonomy-copy shell" aria-labelledby="taxonomy-copy-heading">
+  <div class="about-copy">
+    <h2 id="taxonomy-copy-heading">Sobre {label}</h2>
+    <Content />
+  </div>
+</section>

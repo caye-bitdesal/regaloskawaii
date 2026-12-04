@@ -3,7 +3,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { getCatalog, sortProducts } from '../../lib/catalog';
+import TaxonomyCopyBody from '../../components/TaxonomyCopyBody.astro';
 import { hubTrail } from '../../lib/seo/breadcrumbs';
+import { getTaxonomyCopy } from '../../lib/seo/taxonomyCopy';
 import { itemListJsonLd } from '../../lib/seo/jsonLd';
 
 export async function getStaticPaths() {
@@ -21,12 +23,13 @@ if (!brand) throw new Error(`Marca no encontrada: ${brandSlug}`);
 
 const products = sortProducts(catalog.products.filter((p) => p.marcaSlugs.includes(brand.slug)));
 const siteOrigin = Astro.site ?? new URL('https://regaloskawaii.es');
+const copy = await getTaxonomyCopy('marca', brand.slug);
 ---
 
 <SiteLayout
   pathname={`/marca/${brand.slug}`}
-  title={brand.label}
-  description={`Regalos kawaii de ${brand.label}.`}
+  title={copy?.title ?? brand.label}
+  description={copy?.description ?? `Regalos kawaii de ${brand.label}.`}
   breadcrumbs={hubTrail('Categorías', '/categorias', brand.label, `/marca/${brand.slug}`)}
   jsonLd={products.length > 0 ? [itemListJsonLd(products, siteOrigin)] : []}
 >
@@ -34,6 +37,7 @@ const siteOrigin = Astro.site ?? new URL('https://regaloskawaii.es');
     <div class="shell">
       <span class="eyebrow">Marca</span>
       <h1 set:html={brand.label.includes(' ') ? brand.label : `<em>${brand.label}</em>`} />
+      {copy && <p class="taxonomy-intro" set:html={copy.introHtml} />}
       <p>
         {products.length}{' '}
         {products.length === 1 ? 'producto de esta marca' : 'productos de esta marca'}
@@ -56,4 +60,6 @@ const siteOrigin = Astro.site ?? new URL('https://regaloskawaii.es');
       )
     }
   </section>
+
+  {copy && <TaxonomyCopyBody copy={copy} label={brand.label} />}
 </SiteLayout>
