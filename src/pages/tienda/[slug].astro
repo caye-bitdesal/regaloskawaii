@@ -3,7 +3,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { getCatalog, sortProducts } from '../../lib/catalog';
+import TaxonomyCopyBody from '../../components/TaxonomyCopyBody.astro';
 import { hubTrail } from '../../lib/seo/breadcrumbs';
+import { getTaxonomyCopy } from '../../lib/seo/taxonomyCopy';
 
 export async function getStaticPaths() {
   const catalog = await getCatalog();
@@ -19,18 +21,20 @@ const store = catalog.storesBySlug[storeSlug as string];
 if (!store) throw new Error(`Tienda no encontrada: ${storeSlug}`);
 
 const products = sortProducts(catalog.products.filter((p) => p.tiendaId === store.id));
+const copy = await getTaxonomyCopy('tienda', store.slug);
 ---
 
 <SiteLayout
   pathname={`/tienda/${store.slug}`}
-  title={store.label}
-  description={`Regalos kawaii en ${store.label.replace(/ España$/, '')}.`}
+  title={copy?.title ?? store.label}
+  description={copy?.description ?? `Regalos kawaii en ${store.label.replace(/ España$/, '')}.`}
   breadcrumbs={hubTrail('Categorías', '/categorias', store.label, `/tienda/${store.slug}`)}
 >
   <section class="page-intro categories-intro">
     <div class="shell">
       <span class="eyebrow">Tienda</span>
       <h1 set:html={store.label.includes(' ') ? store.label : `<em>${store.label}</em>`} />
+      {copy && <p class="taxonomy-intro" set:html={copy.introHtml} />}
       <p>
         {products.length}{' '}
         {products.length === 1 ? 'producto en esta tienda' : 'productos en esta tienda'}
@@ -53,4 +57,6 @@ const products = sortProducts(catalog.products.filter((p) => p.tiendaId === stor
       )
     }
   </section>
+
+  {copy && <TaxonomyCopyBody copy={copy} label={store.label} />}
 </SiteLayout>

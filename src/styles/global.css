@@ -401,3 +401,11 @@ body > footer {
   padding: 0;
   cursor: pointer;
 }
+
+/* Texto propio de las páginas de personaje, marca y tienda (src/content/taxonomias). */
+.page-intro p.taxonomy-intro { margin-bottom: 14px; }
+.taxonomy-intro a, .taxonomy-copy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.taxonomy-copy { padding-block: 10px 70px; }
+.taxonomy-copy .about-copy { max-width: 720px; }
+.taxonomy-copy .about-copy h2 { font-size: clamp(28px, 3vw, 38px); }
+.taxonomy-copy .about-copy p { margin-top: 14px; color: #776b73; line-height: 1.75; }
