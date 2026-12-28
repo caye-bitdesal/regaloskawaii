@@ -3,7 +3,7 @@ title: "San Valentín kawaii: regalos para ella"
 description: "Regalos kawaii para ella en San Valentín: peluches para abrazar, detalles de Sanrio para casa y flores que no se marchitan. Ideas por tipo de regalo."
 h1: "Regalos kawaii de San Valentín para ella"
 publicado: 2026-12-21
-actualizado: 2026-12-21
+actualizado: 2026-12-28
 imagen: /guias/san-valentin-kawaii-para-ella.jpg
 imagenAlt: Ilustración kawaii de un corazón rosa sonriente rodeado de corazones pequeños sobre fondo pastel
 intro: >-
@@ -20,8 +20,9 @@ colecciones:
   - de-10-a-20
   - de-20-a-40
 relacionadas:
+  - san-valentin-kawaii
+  - san-valentin-kawaii-para-el
   - amigo-invisible-kawaii
-  - regalos-kawaii-navidad
 secciones:
   - titulo: Peluches para abrazar
     texto: >-
